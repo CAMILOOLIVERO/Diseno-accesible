@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 5 — Exposición Proyecto de Accesibilidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B4B;
+    --blue: #1565C0;
+    --cyan: #00BCD4;
+    --white: #FFFFFF;
+    --offwhite: #F0F4FF;
+    --gray: #90A4AE;
+    --dark: #0A0F2C;
+    --green: #00897B;
+    --orange: #F57C00;
+    --red: #C62828;
+    --slide-w: 1280px;
+    --slide-h: 720px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: #0a0a0a;
+    color: var(--white);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Controls */
+  .controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    z-index: 999;
+    background: rgba(0,0,0,0.7);
+    padding: 10px 20px;
+    border-radius: 40px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .controls button {
+    background: var(--cyan);
+    border: none;
+    color: var(--dark);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .controls button:hover { background: var(--white); transform: scale(1.05); }
+  .controls button:disabled { background: #333; color: #666; cursor: not-allowed; transform: none; }
+
+  #slide-counter {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gray);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  /* Slide container */
+  .slide-viewport {
+    width: var(--slide-w);
+    height: var(--slide-h);
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+  }
+
+  .slide {
+    width: var(--slide-w);
+    height: var(--slide-h);
+    position: absolute;
+    top: 0; left: 0;
+    display: none;
+    overflow: hidden;
+  }
+  .slide.active {
+    display: flex;
+    animation: slideIn 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ============================
+     SLIDE 1 — PORTADA
+  ============================ */
+  #s1 {
+    background: var(--navy);
+    flex-direction: row;
+  }
+  #s1 .left-bar {
+    width: 6px;
+    height: 100%;
+    background: var(--cyan);
+    flex-shrink: 0;
+  }
+  #s1 .left-panel {
+    width: 65%;
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+  #s1 .badge {
+    background: rgba(0,188,212,0.15);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+  }
+  #s1 h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  #s1 h1 span { color: var(--cyan); }
+  #s1 .subtitle {
+    font-size: 18px;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  #s1 .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--cyan);
+    border-radius: 2px;
+  }
+  #s1 .team-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #s1 .team-info .label {
+    font-size: 11px;
+    color: var(--cyan);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  #s1 .team-info .name {
+    font-size: 15px;
+    color: var(--white);
+  }
+  #s1 .team-info .meta {
+    font-size: 12px;
+    color: var(--gray);
+    font-family: 'DM Mono', monospace;
+  }
+  #s1 .right-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  #s1 .orbit-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+  }
+  #s1 .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0,188,212,0.2);
+  }
+  #s1 .orbit-ring:nth-child(1) { width: 280px; height: 280px; top: 0; left: 0; animation: spin 20s linear infinite; }
+  #s1 .orbit-ring:nth-child(2) { width: 200px; height: 200px; top: 40px; left: 40px; animation: spin 15s linear infinite reverse; }
+  #s1 .orbit-ring:nth-child(3) { width: 120px; height: 120px; top: 80px; left: 80px; animation: spin 10s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  #s1 .center-icon {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 64px;
+    text-align: center;
+  }
+  #s1 .dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+  }
+  #s1 .dot:nth-child(5) { top: 0; left: 50%; transform: translateX(-50%); }
+  #s1 .dot:nth-child(6) { bottom: 0; left: 50%; transform: translateX(-50%); }
+
+  /* ============================
+     SLIDE 2 — AGENDA
+  ============================ */
+  #s2 {
+    background: var(--offwhite);
+    flex-direction: column;
+  }
+  #s2 .header {
+    background: var(--navy);
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  #s2 .header .num {
+    font-family: 'DM Mono', monospace;
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+  #s2 .header h2 { font-size: 26px; color: var(--white); font-weight: 700; }
+  #s2 .agenda-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    padding: 40px 40px 20px;
+    align-items: start;
+  }
+  #s2 .agenda-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 16px;
+    border-left: 3px solid var(--cyan);
+    background: white;
+    margin: 0 8px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  #s2 .agenda-item:hover { transform: translateY(-4px); }
+  #s2 .agenda-item .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  #s2 .agenda-item .title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  #s2 .agenda-item .desc {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  #s2 .footer {
+    padding: 0 60px 24px;
+    font-size: 12px;
+    color: var(--gray);
+    font-style: italic;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ============================
+     SLIDE 3 — INTRODUCCIÓN
+  ============================ */
+  #s3 {
+    background: var(--white);
+    flex-direction: column;
+    color: var(--dark);
+  }
+  #s3 .header {
+    background: var(--navy);
+    padding: 22px 60px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  #s3 .header .accent-bar {
+    width: 4px;
+    height: 32px;
+    background: var(--cyan);
+    border-radius: 2px;
+    margin-right: 20px;
+  }
+  #s3 .header h2 { font-size: 22px; color: var(--white); font-weight: 700; }
+  #s3 .content {
+    flex: 1;
+    padding: 30px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #s3 .definition {
+    background: var(--offwhite);
+    border-left: 4px solid var(--cyan);
+    padding: 14px 20px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.6;
+  }
+  #s3 .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    flex: 1;
+  }
+  #s3 .principle-card {
+    border-radius: 12px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #s3 .principle-card .letter {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+  }
+  #s3 .principle-card .ptitle {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  #s3 .principle-card .pdesc {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #546E7A;
+  }
+  #s3 .p1 { background: #E3F2FD; } #s3 .p1 .letter { background: #1565C0; } #s3 .p1 .ptitle { color: #1565C0; }
+  #s3 .p2 { background: #E8F5E9; } #s3 .p2 .letter { background: #2E7D32; } #s3 .p2 .ptitle { color: #2E7D32; }
+  #s3 .p3 { background: #FFF3E0; } #s3 .p3 .letter { background: #F57C00; } #s3 .p3 .ptitle { color: #F57C00; }
+  #s3 .p4 { background: #F3E5F5; } #s3 .p4 .letter { background: #6A1B9A; } #s3 .p4 .ptitle { color: #6A1B9A; }
+  #s3 .wcag-bar {
+    background: var(--navy);
+    color: var(--cyan);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  /* ============================
+     SLIDE 4 — FASE 2
+  ============================ */
+  #s4 {
+    background: var(--white);
+    flex-direction: column;
+    color: var(--dark);
+  }
+  #s4 .header {
+    background: #1565C0;
+    padding: 22px 60px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  #s4 .header .accent-bar { width: 4px; height: 32px; background: var(--cyan); border-radius: 2px; margin-right: 20px; }
+  #s4 .header h2 { font-size: 22px; color: var(--white); font-weight: 700; }
+  #s4 .content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px 60px;
+  }
+  #s4 .col-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1565C0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  #s4 .site-card {
+    background: #E3F2FD;
+    border: 2px solid #1565C0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  #s4 .site-card .site-name { font-size: 18px; font-weight: 800; color: var(--navy); }
+  #s4 .site-card .site-url { font-size: 11px; color: #1565C0; font-family: 'DM Mono', monospace; margin: 4px 0 8px; }
+  #s4 .site-card .site-desc { font-size: 12px; color: #546E7A; }
+  #s4 .pages-list { display: flex; flex-direction: column; gap: 6px; }
+  #s4 .page-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #F0F4FF;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--navy);
+  }
+  #s4 .page-dot { width: 8px; height: 8px; background: #1565C0; border-radius: 50%; flex-shrink: 0; }
+  #s4 .findings-list { display: flex; flex-direction: column; gap: 8px; }
+  #s4 .finding-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #F0F4FF;
+    border-radius: 8px;
+    border-left: 3px solid #1565C0;
+    font-size: 12px;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  #s4 .finding-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ============================
+     SLIDE 5 — FASE 3
+  ============================ */
+  #s5 {
+    background: var(--white);
+    flex-direction: column;
+    color: var(--dark);
+  }
+  #s5 .header { background: #2E7D32; padding: 22px 60px; display: flex; align-items: center; }
+  #s5 .header .accent-bar { width: 4px; height: 32px; background: var(--cyan); border-radius: 2px; margin-right: 20px; }
+  #s5 .header h2 { font-size: 22px; color: var(--white); font-weight: 700; }
+  #s5 .content { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px 60px; }
+  #s5 .tool-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E0E0E0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  #s5 .tool-header { padding: 12px 18px; font-weight: 700; font-size: 14px; color: white; }
+  #s5 .wave-header { background: #2E7D32; }
+  #s5 .achecker-header { background: #1565C0; }
+  #s5 .tool-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; background: white; }
+  #s5 .stat-row { display: flex; align-items: center; gap: 12px; }
+  #s5 .stat-num { font-size: 28px; font-weight: 800; font-family: 'DM Mono', monospace; min-width: 60px; }
+  #s5 .stat-label { font-size: 12px; color: #546E7A; line-height: 1.3; }
+  #s5 .failures-section { grid-column: 1 / -1; }
+  #s5 .failures-title { font-size: 13px; font-weight: 700; color: var(--navy); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  #s5 .failures-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #s5 .failure-item {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #FFCCBC;
+  }
+  #s5 .failure-code { background: #F57C00; color: white; padding: 10px 14px; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; min-width: 70px; text-align: center; }
+  #s5 .failure-desc { padding: 10px 14px; font-size: 11px; color: var(--navy); background: #FFF8F5; flex: 1; line-height: 1.4; }
+  #s5 .failure-nivel { padding: 10px 10px; font-size: 10px; font-weight: 700; color: #F57C00; background: #FFF3E0; }
+
+  /* ============================
+     SLIDE 6 — FASE 4
+  ============================ */
+  #s6 {
+    background: var(--white);
+    flex-direction: column;
+    color: var(--dark);
+  }
+  #s6 .header { background: #E65100; padding: 22px 60px; display: flex; align-items: center; }
+  #s6 .header .accent-bar { width: 4px; height: 32px; background: var(--cyan); border-radius: 2px; margin-right: 20px; }
+  #s6 .header h2 { font-size: 22px; color: var(--white); font-weight: 700; }
+  #s6 .content { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 24px 40px 16px; }
+  #s6 .screen-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #E0E0E0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+  }
+  #s6 .screen-card:hover { transform: translateY(-4px); }
+  #s6 .screen-header { padding: 12px 16px; color: white; }
+  #s6 .sc1 { border-color: #1565C0; } #s6 .sc1 .screen-header { background: #1565C0; }
+  #s6 .sc2 { border-color: #2E7D32; } #s6 .sc2 .screen-header { background: #2E7D32; }
+  #s6 .sc3 { border-color: #E65100; } #s6 .sc3 .screen-header { background: #E65100; }
+  #s6 .screen-title { font-size: 13px; font-weight: 700; }
+  #s6 .screen-sub { font-size: 10px; opacity: 0.8; }
+  #s6 .screen-mock {
+    background: #F5F7FA;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #s6 .mock-nav { background: var(--navy); border-radius: 4px; padding: 5px 8px; font-size: 8px; color: var(--cyan); font-weight: 600; }
+  #s6 .mock-hero { background: #E3F2FD; border-radius: 4px; padding: 14px 8px; font-size: 20px; text-align: center; }
+  #s6 .mock-btn { background: #1A73E8; border-radius: 4px; padding: 5px 10px; font-size: 8px; color: white; font-weight: 700; text-align: center; width: fit-content; }
+  #s6 .screen-fixes { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; background: white; flex: 1; }
+  #s6 .fix-item { font-size: 10px; color: #37474F; display: flex; gap: 6px; align-items: flex-start; line-height: 1.4; }
+  #s6 .fix-check { color: #2E7D32; font-weight: 800; flex-shrink: 0; }
+  #s6 .bottom-bar {
+    margin: 0 40px 16px;
+    background: #FFF3E0;
+    border: 1px solid #E65100;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 11px;
+    color: var(--navy);
+    text-align: center;
+  }
+
+  /* ============================
+     SLIDE 7 — CONCLUSIONES
+  ============================ */
+  #s7 {
+    background: var(--navy);
+    flex-direction: column;
+  }
+  #s7 .accent-line { height: 4px; background: linear-gradient(90deg, var(--cyan), #1565C0); }
+  #s7 .content { flex: 1; padding: 30px 60px; display: flex; flex-direction: column; gap: 10px; }
+  #s7 .slide-title { font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  #s7 .conclusion-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    border-left: 3px solid var(--cyan);
+    transition: background 0.2s;
+  }
+  #s7 .conclusion-item:hover { background: rgba(0,188,212,0.1); }
+  #s7 .c-icon { font-size: 22px; flex-shrink: 0; }
+  #s7 .c-text { font-size: 12.5px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+
+  /* ============================
+     SLIDE 8 — CIERRE
+  ============================ */
+  #s8 {
+    background: var(--dark);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #s8::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,188,212,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #s8 .close-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  #s8 .thanks { font-size: 80px; font-weight: 800; color: var(--white); letter-spacing: -2px; }
+  #s8 .thanks span { color: var(--cyan); }
+  #s8 .sub { font-size: 20px; color: var(--gray); font-weight: 300; }
+  #s8 .divider { width: 60px; height: 2px; background: var(--cyan); border-radius: 2px; }
+  #s8 .team {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+  #s8 .team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  #s8 .avatar {
+    width: 48px; height: 48px;
+    background: rgba(0,188,212,0.2);
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  #s8 .member-name { font-size: 12px; color: var(--white); font-weight: 600; }
+  #s8 .course-badge {
+    background: rgba(0,188,212,0.15);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* Scale for smaller screens */
+  @media (max-width: 1380px) {
+    .slide-viewport {
+      width: 960px;
+      height: 540px;
+      transform-origin: top center;
+    }
+    .slide { width: 960px; height: 540px; }
+    :root { --slide-w: 960px; --slide-h: 540px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slide-viewport">
+
+  <!-- SLIDE 1 — PORTADA -->
+  <div class="slide active" id="s1">
+    <div class="left-bar"></div>
+    <div class="left-panel">
+      <div class="badge">Universidad Nacional Abierta y a Distancia — UNAD</div>
+      <h1>Diseño<br><span>Accesible</span></h1>
+      <p class="subtitle">Exposición del Proyecto de Accesibilidad Web<br>Fase 5 — Evaluación Final</p>
+      <div class="divider"></div>
+      <div class="team-info">
+        <div class="label">Presentado por</div>
+        <div class="name">Camilo Oliveros</div>
+        <div class="name">Eduardo Guzmán Ceballos</div>
+        <div class="meta">Grupo 202016919_1 · Código 202016919 · Mayo 2026</div>
+        <div class="meta">Tutor: Andrés Felipe Aguirre Aguirre</div>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="orbit-container">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="center-icon">♿</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — AGENDA -->
+  <div class="slide" id="s2">
+    <div class="header">
+      <div>
+        <div class="num">AGENDA</div>
+        <h2>Estructura de la Presentación</h2>
+      </div>
+    </div>
+    <div class="agenda-grid">
+      <div class="agenda-item">
+        <div class="num">01</div>
+        <div class="title">Introducción al Diseño Accesible</div>
+        <div class="desc">Conceptos clave y principios WCAG</div>
+      </div>
+      <div class="agenda-item">
+        <div class="num">02</div>
+        <div class="title">Fase 2 — Alcance</div>
+        <div class="desc">Análisis de GlassesUSA y barreras identificadas</div>
+      </div>
+      <div class="agenda-item">
+        <div class="num">03</div>
+        <div class="title">Fase 3 — Evaluación</div>
+        <div class="desc">WCAG-EM con WAVE y AChecker</div>
+      </div>
+      <div class="agenda-item">
+        <div class="num">04</div>
+        <div class="title">Fase 4 — Prototipo</div>
+        <div class="desc">Rediseño accesible en Figma</div>
+      </div>
+      <div class="agenda-item">
+        <div class="num">05</div>
+        <div class="title">Conclusiones</div>
+        <div class="desc">Aprendizajes y reflexiones del equipo</div>
+      </div>
+    </div>
+    <div class="footer">Duración estimada: 12–15 minutos</div>
+  </div>
+
+  <!-- SLIDE 3 — INTRODUCCIÓN -->
+  <div class="slide" id="s3">
+    <div class="header">
+      <div class="accent-bar"></div>
+      <h2>01 — Introducción al Diseño Accesible</h2>
+    </div>
+    <div class="content">
+      <div class="definition">
+        El diseño accesible garantiza que <strong>todas las personas</strong>, independientemente de sus capacidades físicas, sensoriales o cognitivas, puedan acceder e interactuar plenamente con los contenidos digitales. Estándar: <strong>WCAG 2.2 — W3C</strong>
+      </div>
+      <div class="principles-grid">
+        <div class="principle-card p1">
+          <div class="letter">P</div>
+          <div class="ptitle">Perceptible</div>
+          <div class="pdesc">La información debe presentarse de formas que los usuarios puedan percibir</div>
+        </div>
+        <div class="principle-card p2">
+          <div class="letter">O</div>
+          <div class="ptitle">Operable</div>
+          <div class="pdesc">Los componentes de interfaz deben ser utilizables por todos los usuarios</div>
+        </div>
+        <div class="principle-card p3">
+          <div class="letter">C</div>
+          <div class="ptitle">Comprensible</div>
+          <div class="pdesc">El contenido y la interfaz deben ser entendibles y predecibles</div>
+        </div>
+        <div class="principle-card p4">
+          <div class="letter">R</div>
+          <div class="ptitle">Robusto</div>
+          <div class="pdesc">Compatible con tecnologías de asistencia actuales y futuras</div>
+        </div>
+      </div>
+      <div class="wcag-bar">Niveles de conformidad: &nbsp; A (mínimo) &nbsp;·&nbsp; AA (estándar recomendado) &nbsp;·&nbsp; AAA (avanzado) &nbsp;·&nbsp; Objetivo del proyecto: <strong>Nivel AA</strong></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — FASE 2 -->
+  <div class="slide" id="s4">
+    <div class="header">
+      <div class="accent-bar"></div>
+      <h2>02 — Fase 2: Análisis y Definición de Alcance</h2>
+    </div>
+    <div class="content">
+      <div>
+        <div class="col-title">Sitio Web Evaluado</div>
+        <div class="site-card">
+          <div class="site-name">🛍️ GlassesUSA</div>
+          <div class="site-url">glassesusa.com/full-frames</div>
+          <div class="site-desc">Plataforma de comercio electrónico especializada en la venta de lentes en línea, con amplia variedad de monturas y marcas.</div>
+        </div>
+        <div class="col-title" style="margin-top:16px">Páginas de la Muestra</div>
+        <div class="pages-list">
+          <div class="page-item"><div class="page-dot"></div>Página principal (full-frames)</div>
+          <div class="page-item"><div class="page-dot"></div>Detalle de producto</div>
+          <div class="page-item"><div class="page-dot"></div>Carrito de compras</div>
+          <div class="page-item"><div class="page-dot"></div>Registro / Login</div>
+          <div class="page-item"><div class="page-dot"></div>Resultados de búsqueda</div>
+        </div>
+      </div>
+      <div>
+        <div class="col-title">Hallazgos y Definiciones Clave</div>
+        <div class="findings-list">
+          <div class="finding-item"><div class="finding-icon">👥</div>Usuarios identificados: personas con discapacidad visual, motriz y cognitiva</div>
+          <div class="finding-item"><div class="finding-icon">🎯</div>Objetivo de conformidad: <strong>Nivel AA</strong> de las WCAG 2.2</div>
+          <div class="finding-item"><div class="finding-icon">⚠️</div>Barreras en contraste de color y texto alternativo detectadas</div>
+          <div class="finding-item"><div class="finding-icon">📋</div>Formularios sin etiquetas accesibles identificados</div>
+          <div class="finding-item"><div class="finding-icon">🔍</div>Warby Parker analizado como referencia comparativa del sector</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — FASE 3 -->
+  <div class="slide" id="s5">
+    <div class="header">
+      <div class="accent-bar"></div>
+      <h2>03 — Fase 3: Evaluación de Accesibilidad WCAG-EM</h2>
+    </div>
+    <div class="content">
+      <div>
+        <div class="tool-card">
+          <div class="tool-header wave-header">🌊 WAVE — wave.webaim.org</div>
+          <div class="tool-body">
+            <div class="stat-row"><div class="stat-num" style="color:#C62828">2</div><div class="stat-label">Errores críticos<br>(etiquetas de formulario)</div></div>
+            <div class="stat-row"><div class="stat-num" style="color:#F57C00">11</div><div class="stat-label">Errores de contraste<br>muy bajo</div></div>
+            <div class="stat-row"><div class="stat-num" style="color:#F9A825">25</div><div class="stat-label">Alertas adicionales<br>detectadas</div></div>
+            <div class="stat-row"><div class="stat-num" style="color:#2E7D32">7.1</div><div class="stat-label">Puntaje AIM<br>sobre 10</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tool-card">
+          <div class="tool-header achecker-header">✓ AChecker — achecker.ca</div>
+          <div class="tool-body">
+            <div style="font-size:12px;color:#546E7A;line-height:1.7;padding:4px 0">
+              <strong style="color:#1565C0">Evaluación combinada aplicada:</strong><br>
+              • Automática: WAVE + AChecker<br>
+              • Manual: Criterios WCAG 2.2 A y AA<br>
+              • Sitios: GlassesUSA y Warby Parker<br>
+              • Clasificación: Aprobado / Fallido / No comprobado / No presente
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="failures-section">
+        <div class="failures-title">Fallos Críticos Identificados</div>
+        <div class="failures-grid">
+          <div class="failure-item"><div class="failure-code">1.1.1</div><div class="failure-desc">Texto alternativo faltante en imágenes del carrusel</div><div class="failure-nivel">Nivel A</div></div>
+          <div class="failure-item"><div class="failure-code">1.4.3</div><div class="failure-desc">Contraste insuficiente — ratio menor a 4.5:1</div><div class="failure-nivel">Nivel AA</div></div>
+          <div class="failure-item"><div class="failure-code">3.3.2</div><div class="failure-desc">Formularios sin etiquetas descriptivas</div><div class="failure-nivel">Nivel A</div></div>
+          <div class="failure-item"><div class="failure-code">2.4.7</div><div class="failure-desc">Indicador de foco de teclado no visible</div><div class="failure-nivel">Nivel AA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 — FASE 4 -->
+  <div class="slide" id="s6">
+    <div class="header">
+      <div class="accent-bar"></div>
+      <h2>04 — Fase 4: Prototipo Accesible en Figma</h2>
+    </div>
+    <div class="content">
+      <div class="screen-card sc1">
+        <div class="screen-header">
+          <div class="screen-title">Pantalla 1</div>
+          <div class="screen-sub">Página Principal</div>
+        </div>
+        <div class="screen-mock">
+          <div class="mock-nav">GlassesUSA Accesible · Eyeglasses · Sunglasses</div>
+          <div class="mock-hero">🕶️</div>
+          <div class="mock-btn">Ver colección</div>
+        </div>
+        <div class="screen-fixes">
+          <div class="fix-item"><div class="fix-check">✓</div>Botones azul #1A73E8 — contraste 4.5:1 (WCAG 1.4.3)</div>
+          <div class="fix-item"><div class="fix-check">✓</div>Skip link "Saltar al contenido" visible (WCAG 2.4.1)</div>
+          <div class="fix-item"><div class="fix-check">✓</div>Panel de accesibilidad ♿ interactivo (WCAG 1.4.3 / 2.1.1)</div>
+        </div>
+      </div>
+      <div class="screen-card sc2">
+        <div class="screen-header">
+          <div class="screen-title">Pantalla 2</div>
+          <div class="screen-sub">Tienda Full Frames</div>
+        </div>
+        <div class="screen-mock">
+          <div class="mock-nav">GlassesUSA Accesible · Eyeglasses · Sunglasses</div>
+          <div class="mock-hero">🛍️</div>
+          <div class="mock-btn">Agregar al carrito</div>
+        </div>
+        <div class="screen-fixes">
+          <div class="fix-item"><div class="fix-check">✓</div>Texto alt descriptivo en imágenes de productos (WCAG 1.1.1)</div>
+          <div class="fix-item"><div class="fix-check">✓</div>Navegación estructurada con migas de pan (WCAG 2.4.8)</div>
+          <div class="fix-item"><div class="fix-check">✓</div>Botones con texto descriptivo claro (WCAG 2.4.4)</div>
+        </div>
+      </div>
+      <div class="screen-card sc3">
+        <div class="screen-header">
+          <div class="screen-title">Pantalla 3</div>
+          <div class="screen-sub">Detalle de Producto</div>
+        </div>
+        <div class="screen-mock">
+          <div class="mock-nav">GlassesUSA Accesible · Ray-Ban Clubmaster</div>
+          <div class="mock-hero">🔍</div>
+          <div class="mock-btn">Agregar al carrito</div>
+        </div>
+        <div class="screen-fixes">
+          <div class="fix-item"><div class="fix-check">✓</div>Etiquetas descriptivas en formularios (WCAG 3.3.2)</div>
+          <div class="fix-item"><div class="fix-check">✓</div>Indicador de foco naranja visible (WCAG 2.4.7)</div>
+          <div class="fix-item"><div class="fix-check">✓</div>Mensajes de error claros y descriptivos (WCAG 3.3.1)</div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-bar">🔗 Herramienta: <strong>Figma</strong> &nbsp;·&nbsp; Sitios analizados: Everway (TextHelp) · GlassesUSA · SnackNation &nbsp;·&nbsp; Característica destacada: Panel de accesibilidad interactivo ♿</div>
+  </div>
+
+  <!-- SLIDE 7 — CONCLUSIONES -->
+  <div class="slide" id="s7">
+    <div class="accent-line"></div>
+    <div class="content">
+      <div class="slide-title">05 — Conclusiones y Reflexiones</div>
+      <div class="conclusion-item">
+        <div class="c-icon">🌐</div>
+        <div class="c-text">La accesibilidad web es un <strong>derecho fundamental</strong>. El 15% de la población mundial tiene algún tipo de discapacidad y depende de sitios accesibles para acceder a información y servicios digitales.</div>
+      </div>
+      <div class="conclusion-item">
+        <div class="c-icon">🔍</div>
+        <div class="c-text">Las herramientas <strong>WAVE y AChecker</strong> son eficientes para identificar barreras técnicas, pero la evaluación manual sigue siendo indispensable para detectar problemas complejos de experiencia de usuario.</div>
+      </div>
+      <div class="conclusion-item">
+        <div class="c-icon">✏️</div>
+        <div class="c-text"><strong>Figma</strong> permitió diseñar y visualizar las mejoras antes de la implementación técnica, demostrando que el prototipado accesible es más eficiente que corregir en producción.</div>
+      </div>
+      <div class="conclusion-item">
+        <div class="c-icon">🤝</div>
+        <div class="c-text">Incorporar la <strong>accesibilidad desde el diseño</strong> es más eficiente que corregir problemas en productos ya desarrollados — principio conocido como "accesibilidad por diseño".</div>
+      </div>
+      <div class="conclusion-item">
+        <div class="c-icon">📈</div>
+        <div class="c-text">Cumplir los estándares WCAG no solo beneficia a personas con discapacidad — mejora la <strong>usabilidad general</strong>, el SEO y amplía el alcance a una mayor diversidad de usuarios.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 — CIERRE -->
+  <div class="slide" id="s8">
+    <div class="close-content">
+      <div class="thanks">¡Gra<span>cias</span>!</div>
+      <div class="sub">por su atención</div>
+      <div class="divider"></div>
+      <div class="team">
+        <div class="team-member">
+          <div class="avatar">👤</div>
+          <div class="member-name">Camilo Oliveros</div>
+        </div>
+        <div class="team-member">
+          <div class="avatar">👤</div>
+          <div class="member-name">Eduardo Guzmán</div>
+        </div>
+      </div>
+      <div class="course-badge">Diseño Accesible · 202016919 · UNAD · Mayo 2026</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <button id="prev-btn" disabled onclick="changeSlide(-1)">← Anterior</button>
+  <span id="slide-counter">1 / 8</span>
+  <button id="next-btn" onclick="changeSlide(1)">Siguiente →</button>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+
+  function changeSlide(dir) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(total - 1, current + dir));
+    slides[current].classList.add('active');
+    document.getElementById('slide-counter').textContent = (current + 1) + ' / ' + total;
+    document.getElementById('prev-btn').disabled = current === 0;
+    document.getElementById('next-btn').disabled = current === total - 1;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+  });
+</script>
+</body>
+</html>
